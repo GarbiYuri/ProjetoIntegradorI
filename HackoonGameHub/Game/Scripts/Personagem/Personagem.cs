@@ -49,6 +49,17 @@ public partial class Personagem : Node2D
 	private ShaderMaterial _tintMaterial;
 	private Color _corAplicada = new Color(-1f, -1f, -1f, -1f);
 
+	/// <summary>
+	/// Autoridade de rede do personagem, mas só quando existe um peer.
+	///
+	/// O preview da tela de conta (e qualquer cena aberta no editor) não tem
+	/// MultiplayerPeer. Chamar IsMultiplayerAuthority()/GetUniqueId() nesse
+	/// caso faz o Godot imprimir "No multiplayer peer is assigned" a cada
+	/// frame. Sem peer, o personagem simplesmente não pertence a ninguém.
+	/// </summary>
+	private bool EhAutoridade =>
+		Multiplayer.HasMultiplayerPeer() && IsMultiplayerAuthority();
+
 	public override void _Ready()
 	{
 		_sprite = GetNode<AnimatedSprite2D>("Sprite");
@@ -61,9 +72,9 @@ public partial class Personagem : Node2D
 		// não brigam pela tela quando há mais de um jogador conectado.
 		// O preview (Controllable = false) nunca tem câmera nem movimento.
 		// No lobby (UserCamera = false) a câmera é a de mapa inteiro.
-		_camera.Enabled = IsMultiplayerAuthority() && Controllable && UserCamera;
+		_camera.Enabled = EhAutoridade && Controllable && UserCamera;
 
-		if (IsMultiplayerAuthority() && _session != null)
+		if (EhAutoridade && _session != null)
 		{
 			if (!string.IsNullOrWhiteSpace(_session.playerName))
 			{
@@ -87,14 +98,18 @@ public partial class Personagem : Node2D
 		UpdateNameLabel();
 		AplicarCor();
 
-		GD.Print($"[LOBBY] Personagem '{Name}' | id local: {Multiplayer.GetUniqueId()} | autoridade: {IsMultiplayerAuthority()}");
+		string idLocal = Multiplayer.HasMultiplayerPeer()
+			? Multiplayer.GetUniqueId().ToString()
+			: "sem peer";
+
+		GD.Print($"[LOBBY] Personagem '{Name}' | id local: {idLocal} | autoridade: {EhAutoridade}");
 	}
 
 	public override void _PhysicsProcess(double delta)
 	{
 		// A posição dos outros jogadores chega pelo MultiplayerSynchronizer.
 		// Portanto, só movemos o personagem quando somos a autoridade dele.
-		if (IsMultiplayerAuthority() && Controllable)
+		if (EhAutoridade && Controllable)
 		{
 			Vector2 direction = InputLocked ? Vector2.Zero : ReadMovementInput();
 			SyncDirection = direction;

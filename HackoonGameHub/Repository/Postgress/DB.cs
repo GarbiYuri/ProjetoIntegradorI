@@ -19,10 +19,51 @@ public class DB
     private static string? _logPath;
     private static bool _servidorIniciadoPeloApp;
 
+    // Caminhos definidos pelo app ao iniciar (principalmente no executável
+    // exportado, onde o PostgreSQL fica ao lado do .exe/.x86_64).
+    private static string? _raizPostgresOverride;
+    private static string? _diretorioDadosOverride;
+
     public static NpgsqlDataSource dataSource { get; private set; } = null!;
     public static bool conectado = false;
 
     public static int Porta => _porta;
+
+    /// <summary>Caminho dos binários do PostgreSQL (para diagnóstico).</summary>
+    public static string CaminhoPostgres => DescobrirRaizPostgres();
+
+    /// <summary>Caminho da pasta de dados (para diagnóstico).</summary>
+    public static string CaminhoDados =>
+        !string.IsNullOrWhiteSpace(_diretorioDadosOverride)
+            ? _diretorioDadosOverride!
+            : Path.Combine(DescobrirRaizPostgres(), "data");
+
+    /// <summary>
+    /// Define os caminhos usados pelo banco portátil. Chamado pelo app logo
+    /// na inicialização, antes de qualquer conexão.
+    ///
+    /// No editor, os binários ficam na pasta de build (onde o .csproj os
+    /// copia). No executável exportado, o plugin de exportação copia o
+    /// PostgreSQL para junto do .exe/.x86_64 e os dados vão para uma pasta
+    /// gravável do usuário.
+    /// </summary>
+    public static void ConfigurarCaminhos(string? raizPostgres, string? diretorioDados)
+    {
+        if (conectado || _servidorIniciadoPeloApp)
+        {
+            return;
+        }
+
+        if (!string.IsNullOrWhiteSpace(raizPostgres))
+        {
+            _raizPostgresOverride = Path.GetFullPath(raizPostgres);
+        }
+
+        if (!string.IsNullOrWhiteSpace(diretorioDados))
+        {
+            _diretorioDadosOverride = Path.GetFullPath(diretorioDados);
+        }
+    }
 
     /// <summary>
     /// Ajusta a porta usada na conexão (o aluno recebe a porta do professor
@@ -258,8 +299,13 @@ public class DB
         }
 
         _pgCtl = pgCtl;
-        _dataDir = Path.Combine(raiz, "data");
-        _logPath = Path.Combine(raiz, "postgres.log");
+        _dataDir = !string.IsNullOrWhiteSpace(_diretorioDadosOverride)
+            ? _diretorioDadosOverride!
+            : Path.Combine(raiz, "data");
+
+        // O log fica junto dos dados, que são sempre graváveis (inclusive no
+        // executável exportado, onde a pasta do .exe pode ser somente leitura).
+        _logPath = Path.Combine(_dataDir, "postgres.log");
 
         // Servidor de uma execução anterior ainda ativo (app fechou sem parar
         // o banco, por exemplo): usa a porta que está gravada no
@@ -331,6 +377,11 @@ public class DB
 
     private static string DescobrirRaizPostgres()
     {
+        if (!string.IsNullOrWhiteSpace(_raizPostgresOverride))
+        {
+            return _raizPostgresOverride!;
+        }
+
         string baseDir = AppContext.BaseDirectory;
 
         if (OperatingSystem.IsWindows())

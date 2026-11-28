@@ -89,15 +89,15 @@ public partial class FormsProfessor : Control
 		}
 		catch (InvalidParameterException ex)
 		{
-			Console.WriteLine(ex.Message);
+			MostrarErro("Dados inválidos: " + ex.Message);
 		}
 		catch (ResourceAlreadyExistsException ex)
 		{
-			Console.WriteLine(ex.Message);
+			MostrarErro("Conta já existe: " + ex.Message);
 		}
 		catch (Exception e)
 		{
-			Console.WriteLine(e.Message);
+			MostrarErro("Não foi possível iniciar o banco ou cadastrar: " + e.Message);
 		}
 		
 	}
@@ -133,13 +133,35 @@ public partial class FormsProfessor : Control
 		}
 		catch (ResourceNotFoundException e)
 		{
-			GD.Print(e.Message);
+			MostrarErro("E-mail/senha incorretos: " + e.Message);
 		}
 		catch (Exception e)
 		{
-			GD.Print("Erro Inesperado: " + e.Message);
+			MostrarErro("Não foi possível iniciar o banco ou entrar: " + e.Message);
 		}
 		
+	}
+
+	/// <summary>
+	/// Mostra no formulário o motivo real da falha do banco, em vez de deixar
+	/// a tela presa em "Conectando ao Banco".
+	/// </summary>
+	private void MostrarErro(string mensagem)
+	{
+		GD.PrintErr("[PROFESSOR] " + mensagem);
+
+		if (carregamento != null)
+		{
+			carregamento.Visible = false;
+			carregamento.Stop();
+		}
+
+		if (returnLabel != null)
+		{
+			returnLabel.Visible = true;
+			returnLabel.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+			returnLabel.Text = mensagem;
+		}
 	}
 	
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
