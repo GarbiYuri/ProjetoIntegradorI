@@ -792,7 +792,7 @@ public partial class LobbyPrincipal : Node2D
 	{
 		// Atalho de desenvolvimento e botão "ABRIR JOGO": abre uma porta com o
 		// primeiro jogo do catálogo (o aluno escolhe o jogo nos cartões).
-		GameInfo? info = GameRegistry.Jogos.FirstOrDefault();
+		GameInfo? info = GameRegistry.Jogos.FirstOrDefault(JogoDisponivelNoCatalogo);
 
 		if (info == null)
 		{
@@ -865,10 +865,10 @@ public partial class LobbyPrincipal : Node2D
 			return;
 		}
 
-		if (!GameRegistry.CenaExiste(info))
+		if (!JogoDisponivelNoCatalogo(info))
 		{
-			_jogoStatus.Text = $"A cena do jogo \"{info.Nome}\" não foi encontrada.";
-			GD.PrintErr($"[JOGO] Cena ausente: {info.Cena}");
+			_jogoStatus.Text = $"O jogo \"{info.Nome}\" não está disponível no catálogo.";
+			GD.PrintErr($"[JOGO] Jogo indisponível: {info.Cena}");
 			return;
 		}
 
@@ -1073,6 +1073,14 @@ public partial class LobbyPrincipal : Node2D
 	// Catálogo de jogos e HUD
 	// ---------------------------------------------------------------------
 
+	/// <summary>Verifica se o jogo pode aparecer e ser aberto no lobby.</summary>
+	private static bool JogoDisponivelNoCatalogo(GameInfo? info)
+	{
+		return info != null &&
+			GameRegistry.CenaExiste(info) &&
+			!string.Equals(info.Nome, "Missão espacial", StringComparison.OrdinalIgnoreCase);
+	}
+
 	/// <summary>Preenche o catálogo do professor a partir do registro de jogos.</summary>
 	private void AtualizarCatalogo()
 	{
@@ -1088,7 +1096,7 @@ public partial class LobbyPrincipal : Node2D
 
 		LimparFilhos(alvo);
 
-		foreach (GameInfo info in GameRegistry.Jogos)
+		foreach (GameInfo info in GameRegistry.Jogos.Where(JogoDisponivelNoCatalogo))
 		{
 			var cartao = UIHelpers.Cartao();
 			var linha = UIHelpers.Linha(10);
@@ -1164,13 +1172,8 @@ public partial class LobbyPrincipal : Node2D
 
 		int indice = 0;
 
-		foreach (GameInfo info in GameRegistry.Jogos)
+		foreach (GameInfo info in GameRegistry.Jogos.Where(JogoDisponivelNoCatalogo))
 		{
-			if (!GameRegistry.CenaExiste(info))
-			{
-				continue;
-			}
-
 			Vector2 posicao = info.PosicaoNoLobby ?? PosicaoPadraoCasa(indice);
 			Node2D casa = CriarCasa(info, posicao, out Line2D destaque);
 			raiz.AddChild(casa);
@@ -1662,7 +1665,7 @@ public partial class LobbyPrincipal : Node2D
 
 		bool emJogo = _gameOverlay.Aberto || _apiJogo != null;
 
-		foreach (GameInfo info in GameRegistry.Jogos)
+		foreach (GameInfo info in GameRegistry.Jogos.Where(JogoDisponivelNoCatalogo))
 		{
 			List<Jogo> portas = _jogos
 				.Where(j => j.gameKey == info.Id &&
@@ -1888,6 +1891,13 @@ public partial class LobbyPrincipal : Node2D
 			return;
 		}
 
+		GameInfo? info = GameRegistry.PorId(gameKey);
+		if (!JogoDisponivelNoCatalogo(info))
+		{
+			GD.PrintErr($"[JOGO] Solicitação ignorada: o jogo '{nome}' não está disponível no catálogo.");
+			return;
+		}
+
 		long remetente = Multiplayer.GetRemoteSenderId();
 		string criador = ObterNomeDoPeer(remetente);
 
@@ -1950,6 +1960,7 @@ public partial class LobbyPrincipal : Node2D
 	/// <summary>O servidor do lobby manda a lista de jogos para todos.</summary>
 	private void DivulgarJogos()
 	{
+		_jogos.RemoveAll(j => !JogoDisponivelNoCatalogo(GameRegistry.PorId(j.gameKey)));
 		string json = JsonSerializer.Serialize(_jogos);
 		Rpc(nameof(ReceberJogos), json);
 	}
@@ -1960,8 +1971,9 @@ public partial class LobbyPrincipal : Node2D
 	{
 		try
 		{
+			List<Jogo> recebidos = JsonSerializer.Deserialize<List<Jogo>>(json) ?? new List<Jogo>();
 			_jogos.Clear();
-			_jogos.AddRange(JsonSerializer.Deserialize<List<Jogo>>(json) ?? new List<Jogo>());
+			_jogos.AddRange(recebidos.Where(j => JogoDisponivelNoCatalogo(GameRegistry.PorId(j.gameKey))));
 		}
 		catch (Exception e)
 		{
@@ -1988,11 +2000,11 @@ public partial class LobbyPrincipal : Node2D
 			return;
 		}
 
-		GameInfo? info = GameRegistry.PorId(jogo.gameKey) ?? GameRegistry.Jogos.FirstOrDefault();
+		GameInfo? info = GameRegistry.PorId(jogo.gameKey);
 
-		if (info == null)
+		if (!JogoDisponivelNoCatalogo(info))
 		{
-			_jogoStatus.Text = "O jogo desta porta não está mais no catálogo.";
+			_jogoStatus.Text = "O jogo desta porta não está mais disponível no catálogo.";
 			return;
 		}
 
@@ -2173,26 +2185,27 @@ public partial class LobbyPrincipal : Node2D
 
 	private void AtualizarListaJogos()
 	{
+		List<Jogo> jogosDisponiveis = _jogos
+			.Where(j => JogoDisponivelNoCatalogo(GameRegistry.PorId(j.gameKey)))
+			.ToList();
+
 		// ---- Lista do professor (painel de gerenciamento) --------------
 		if (_dashboardJogos != null)
 		{
 			LimparFilhos(_dashboardJogos);
 
-			foreach (Jogo jogo in _jogos)
+			foreach (Jogo jogo in jogosDisponiveis)
 			{
-				GameInfo? info = GameRegistry.PorId(jogo.gameKey);
-				string titulo = info?.Nome ?? jogo.nome;
-				string emblema = info?.Emblema ?? "★";
+				GameInfo info = GameRegistry.PorId(jogo.gameKey)!;
+				string titulo = info.Nome;
+				string emblema = info.Emblema;
 
 				var cartao = UIHelpers.Cartao();
 				var coluna = UIHelpers.Coluna(3);
 
 				var header = UIHelpers.Linha(8);
 				Label nomeJogo = UIHelpers.TextoExpandido($"{emblema}  {titulo}", 15);
-				if (info != null)
-				{
-					nomeJogo.AddThemeColorOverride("font_color", info.Cor.Lightened(0.2f));
-				}
+				nomeJogo.AddThemeColorOverride("font_color", info.Cor.Lightened(0.2f));
 				header.AddChild(nomeJogo);
 
 				var encerrar = new Button { Text = "ENCERRAR", FocusMode = Control.FocusModeEnum.None };
@@ -2216,24 +2229,24 @@ public partial class LobbyPrincipal : Node2D
 				_dashboardJogos.AddChild(cartao);
 			}
 
-			_dashboardJogosEmpty.Visible = _jogos.Count == 0;
+			_dashboardJogosEmpty.Visible = jogosDisponiveis.Count == 0;
 		}
 
 		if (_dashboardResumo != null)
 		{
-			int emPartida = _jogos.Sum(j => Math.Max(1, j.jogadores));
-			_dashboardResumo.Text = _jogos.Count == 0
+			int emPartida = jogosDisponiveis.Sum(j => Math.Max(1, j.jogadores));
+			_dashboardResumo.Text = jogosDisponiveis.Count == 0
 				? "Nenhuma porta aberta • os alunos entram pela casinha no lobby."
-				: $"{_jogos.Count} porta(s) aberta(s) • {emPartida} jogador(es) em partidas";
+				: $"{jogosDisponiveis.Count} porta(s) aberta(s) • {emPartida} jogador(es) em partidas";
 		}
 
 		// Resumo discreto para o aluno (quando não está dentro de um jogo).
-		if (_jogoConectado == null && _minhaPortaJogo == 0 && _jogos.Count > 0 &&
+		if (_jogoConectado == null && _minhaPortaJogo == 0 && jogosDisponiveis.Count > 0 &&
 			!_gameOverlay.Aberto && _jogoStatus != null)
 		{
-			_jogoStatus.Text = _jogos.Count == 1
+			_jogoStatus.Text = jogosDisponiveis.Count == 1
 				? "1 partida aberta. Vá até a casinha e pressione E para entrar."
-				: $"{_jogos.Count} partidas abertas. Vá até uma casinha e pressione E.";
+				: $"{jogosDisponiveis.Count} partidas abertas. Vá até uma casinha e pressione E.";
 		}
 
 		_onlineSignature = string.Empty;

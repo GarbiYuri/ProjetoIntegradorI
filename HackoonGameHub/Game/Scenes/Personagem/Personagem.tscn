@@ -1,21 +1,20 @@
-[gd_scene load_steps=33 format=3 uid="uid://2xapy6q32s6t"]
+[gd_scene format=3 uid="uid://2xapy6q32s6t"]
 
-[ext_resource type="Texture2D" uid="uid://b2kwhg1u6h0p3" path="res://Assets/Personagem/baseTeste.png" id="1_mwuoi"]
 [ext_resource type="Texture2D" uid="uid://iumc6rub4cvf" path="res://Assets/Personagem/baseModelo.png" id="2_hnpv4"]
 [ext_resource type="Script" uid="uid://c4ifsu3o1wjes" path="res://Scripts/Personagem/Personagem.cs" id="3_script"]
-[ext_resource type="Shader" path="res://Assets/Shaders/personagem_tint.gdshader" id="4_tint"]
+[ext_resource type="Shader" uid="uid://d3njg017mmt6r" path="res://Assets/Shaders/personagem_tint.gdshader" id="4_tint"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tint"]
 shader = ExtResource("4_tint")
 shader_parameter/tint_color = Color(1, 1, 1, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hnpv4"]
-atlas = ExtResource("1_mwuoi")
-region = Rect2(33, 0, 31, 32)
+atlas = ExtResource("2_hnpv4")
+region = Rect2(32, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_o2b14"]
-atlas = ExtResource("1_mwuoi")
-region = Rect2(64, 0, 31, 32)
+atlas = ExtResource("2_hnpv4")
+region = Rect2(64, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mc8se"]
 atlas = ExtResource("2_hnpv4")
@@ -34,8 +33,8 @@ atlas = ExtResource("2_hnpv4")
 region = Rect2(64, 192, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1d5rb"]
-atlas = ExtResource("1_mwuoi")
-region = Rect2(2, 0, 31, 32)
+atlas = ExtResource("2_hnpv4")
+region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5grmk"]
 atlas = ExtResource("2_hnpv4")
@@ -45,13 +44,13 @@ region = Rect2(0, 224, 32, 32)
 atlas = ExtResource("2_hnpv4")
 region = Rect2(0, 192, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_vobk6"]
-atlas = ExtResource("1_mwuoi")
-region = Rect2(2, 96, 31, 32)
+[sub_resource type="AtlasTexture" id="AtlasTexture_yto2l"]
+atlas = ExtResource("2_hnpv4")
+region = Rect2(0, 96, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ao74h"]
-atlas = ExtResource("1_mwuoi")
-region = Rect2(2, 64, 31, 32)
+[sub_resource type="AtlasTexture" id="AtlasTexture_h1fvp"]
+atlas = ExtResource("2_hnpv4")
+region = Rect2(0, 64, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_765l0"]
 atlas = ExtResource("2_hnpv4")
@@ -61,25 +60,25 @@ region = Rect2(0, 128, 32, 32)
 atlas = ExtResource("2_hnpv4")
 region = Rect2(0, 160, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ii7ny"]
-atlas = ExtResource("1_mwuoi")
-region = Rect2(2, 32, 31, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_h1fvp"]
-atlas = ExtResource("1_mwuoi")
-region = Rect2(33, 96, 31, 32)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_4yr2s"]
-atlas = ExtResource("1_mwuoi")
-region = Rect2(64, 96, 31, 32)
+atlas = ExtResource("2_hnpv4")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qma2v"]
+atlas = ExtResource("2_hnpv4")
+region = Rect2(32, 96, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uko3g"]
-atlas = ExtResource("1_mwuoi")
-region = Rect2(33, 64, 31, 32)
+atlas = ExtResource("2_hnpv4")
+region = Rect2(64, 96, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r2acl"]
-atlas = ExtResource("1_mwuoi")
-region = Rect2(64, 64, 31, 32)
+atlas = ExtResource("2_hnpv4")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vqruc"]
+atlas = ExtResource("2_hnpv4")
+region = Rect2(64, 64, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vvajs"]
 atlas = ExtResource("2_hnpv4")
@@ -98,12 +97,12 @@ atlas = ExtResource("2_hnpv4")
 region = Rect2(64, 160, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_40q58"]
-atlas = ExtResource("1_mwuoi")
-region = Rect2(33, 32, 31, 32)
+atlas = ExtResource("2_hnpv4")
+region = Rect2(32, 32, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_d1adh"]
-atlas = ExtResource("1_mwuoi")
-region = Rect2(64, 32, 31, 32)
+atlas = ExtResource("2_hnpv4")
+region = Rect2(64, 32, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_vobk6"]
 animations = [{
@@ -166,7 +165,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_vobk6")
+"texture": SubResource("AtlasTexture_yto2l")
 }],
 "loop": true,
 "name": &"idleLeft",
@@ -174,7 +173,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ao74h")
+"texture": SubResource("AtlasTexture_h1fvp")
 }],
 "loop": true,
 "name": &"idleRight",
@@ -198,7 +197,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ii7ny")
+"texture": SubResource("AtlasTexture_4yr2s")
 }],
 "loop": true,
 "name": &"idleUp",
@@ -206,10 +205,10 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_h1fvp")
+"texture": SubResource("AtlasTexture_qma2v")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_4yr2s")
+"texture": SubResource("AtlasTexture_uko3g")
 }],
 "loop": true,
 "name": &"left",
@@ -217,10 +216,10 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_uko3g")
+"texture": SubResource("AtlasTexture_r2acl")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_r2acl")
+"texture": SubResource("AtlasTexture_vqruc")
 }],
 "loop": true,
 "name": &"right",
@@ -280,23 +279,18 @@ properties/5/path = NodePath(".:PlayerNick")
 properties/5/spawn = true
 properties/5/replication_mode = 1
 
-[node name="Personagem" type="Node2D"]
+[node name="Personagem" type="Node2D" unique_id=160100016]
 z_index = 10
 script = ExtResource("3_script")
-SyncAnimation = "idleDown"
 
-[node name="Shadow" type="Polygon2D" parent="."]
-position = Vector2(0, 30)
-color = Color(0, 0, 0, 0.21960784)
-polygon = PackedVector2Array(22, 0, 20.92, 2.16, 17.8, 4.11, 12.93, 5.66, 6.8, 6.66, 0, 7, -6.8, 6.66, -12.93, 5.66, -17.8, 4.11, -20.92, 2.16, -22, 0, -20.92, -2.16, -17.8, -4.11, -12.93, -5.66, -6.8, -6.66, -0, -7, 6.8, -6.66, 12.93, -5.66, 17.8, -4.11, 20.92, -2.16)
-
-[node name="Sprite" type="AnimatedSprite2D" parent="."]
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1886868023]
 material = SubResource("ShaderMaterial_tint")
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_vobk6")
-animation = &"idleDown"
+animation = &"up"
+frame_progress = 0.8673196
 
-[node name="NameLabel" type="Label" parent="."]
+[node name="NameLabel" type="Label" parent="." unique_id=1490709751]
 offset_left = -80.0
 offset_top = -62.0
 offset_right = 80.0
@@ -308,11 +302,11 @@ theme_override_font_sizes/font_size = 13
 text = "Jogador"
 horizontal_alignment = 1
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1552455955]
 enabled = false
+zoom = Vector2(1.5, 1.5)
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0
-zoom = Vector2(2, 2)
 
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=870244166]
 replication_config = SubResource("SceneReplicationConfig_rsnxq")
