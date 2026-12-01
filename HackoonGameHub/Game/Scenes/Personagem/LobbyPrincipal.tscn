@@ -1,8 +1,8 @@
-[gd_scene load_steps=16 format=3 uid="uid://bvtwy4yjfe7gd"]
+[gd_scene format=3 uid="uid://bvtwy4yjfe7gd"]
 
 [ext_resource type="Script" uid="uid://bochi1hpem50w" path="res://Scripts/Personagem/LobbyPrincipal.cs" id="1_lobby"]
 [ext_resource type="PackedScene" uid="uid://2xapy6q32s6t" path="res://Scenes/Personagem/Personagem.tscn" id="2_player"]
-[ext_resource type="Theme" path="res://Assets/Theme/HackoonTheme.tres" id="3_theme"]
+[ext_resource type="Theme" uid="uid://6k4xu2cf1r8e" path="res://Assets/Theme/HackoonTheme.tres" id="3_theme"]
 [ext_resource type="PackedScene" path="res://Scenes/Games/GameOverlay.tscn" id="4_overlay"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
@@ -22,83 +22,6 @@ corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 shadow_color = Color(0, 0, 0, 0.35)
 shadow_size = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_overlay"]
-content_margin_left = 34.0
-content_margin_top = 28.0
-content_margin_right = 34.0
-content_margin_bottom = 28.0
-bg_color = Color(0.07450981, 0.08627451, 0.12156863, 0.98)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.7607843, 0.7764706, 0.8, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-shadow_color = Color(0, 0, 0, 0.45)
-shadow_size = 14
-
-[sub_resource type="LabelSettings" id="LabelSettings_title"]
-font_size = 42
-font_color = Color(1, 0.90588236, 0.3137255, 1)
-shadow_size = 8
-shadow_color = Color(0, 0, 0, 0.4)
-shadow_offset = Vector2(3, 3)
-
-[sub_resource type="LabelSettings" id="LabelSettings_subtitle"]
-font_size = 17
-font_color = Color(0.8156863, 0.83137256, 0.8784314, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_room"]
-font_size = 26
-font_color = Color(1, 1, 1, 1)
-shadow_size = 4
-shadow_color = Color(0, 0, 0, 0.4)
-
-[sub_resource type="LabelSettings" id="LabelSettings_status"]
-font_size = 15
-font_color = Color(0.6784314, 0.85882354, 0.7411765, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_hint"]
-font_size = 15
-font_color = Color(0.84705883, 0.8666667, 0.9137255, 1)
-shadow_size = 4
-shadow_color = Color(0, 0, 0, 0.7)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_danger"]
-content_margin_left = 16.0
-content_margin_top = 10.0
-content_margin_right = 16.0
-content_margin_bottom = 10.0
-bg_color = Color(0.32156864, 0.12156863, 0.14901961, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.6509804, 0.27058825, 0.3019608, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_danger_hover"]
-content_margin_left = 16.0
-content_margin_top = 10.0
-content_margin_right = 16.0
-content_margin_bottom = 10.0
-bg_color = Color(0.4509804, 0.15686275, 0.1882353, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.9490196, 0.4, 0.4, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iniciar"]
 content_margin_left = 16.0
@@ -132,165 +55,224 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
-[node name="LobbyPrincipal" type="Node2D" node_paths=PackedStringArray("multiplayerSpawner")]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_danger"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(0.32156864, 0.12156863, 0.14901961, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.6509804, 0.27058825, 0.3019608, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_danger_hover"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(0.4509804, 0.15686275, 0.1882353, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9490196, 0.4, 0.4, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_overlay"]
+content_margin_left = 34.0
+content_margin_top = 28.0
+content_margin_right = 34.0
+content_margin_bottom = 28.0
+bg_color = Color(0.07450981, 0.08627451, 0.12156863, 0.98)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.7607843, 0.7764706, 0.8, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 14
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font_size = 42
+font_color = Color(1, 0.90588236, 0.3137255, 1)
+shadow_size = 8
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_offset = Vector2(3, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_subtitle"]
+font_size = 17
+font_color = Color(0.8156863, 0.83137256, 0.8784314, 1)
+
+[node name="LobbyPrincipal" type="Node2D" unique_id=901792012 node_paths=PackedStringArray("multiplayerSpawner")]
 script = ExtResource("1_lobby")
 playerScene = ExtResource("2_player")
 multiplayerSpawner = NodePath("MultiplayerSpawner")
-playerBounds = Rect2(-560, -300, 1120, 600)
 
-[node name="World" type="Node2D" parent="."]
+[node name="World" type="Node2D" parent="." unique_id=811852057]
 
-[node name="Backdrop" type="Polygon2D" parent="World"]
-polygon = PackedVector2Array(-3000, -3000, 3000, -3000, 3000, 3000, -3000, 3000)
+[node name="Backdrop" type="Polygon2D" parent="World" unique_id=3858633]
 color = Color(0.047058824, 0.05882353, 0.08627451, 1)
+polygon = PackedVector2Array(-3000, -3000, 3000, -3000, 3000, 3000, -3000, 3000)
 
-[node name="Floor" type="Polygon2D" parent="World"]
-polygon = PackedVector2Array(-600, -340, 600, -340, 600, 340, -600, 340)
+[node name="Floor" type="Polygon2D" parent="World" unique_id=259150016]
 color = Color(0.20392157, 0.23137255, 0.3019608, 1)
+polygon = PackedVector2Array(-600, -340, 600, -340, 600, 340, -600, 340)
 
-[node name="FloorInner" type="Polygon2D" parent="World"]
-polygon = PackedVector2Array(-580, -320, 580, -320, 580, 320, -580, 320)
+[node name="FloorInner" type="Polygon2D" parent="World" unique_id=1469069388]
 color = Color(0.23137255, 0.2627451, 0.34117648, 1)
+polygon = PackedVector2Array(-580, -320, 580, -320, 580, 320, -580, 320)
 
-[node name="Rug" type="Polygon2D" parent="World"]
-polygon = PackedVector2Array(-250, -170, 250, -170, 250, 170, -250, 170)
+[node name="Rug" type="Polygon2D" parent="World" unique_id=418346235]
 color = Color(0.29411766, 0.24705882, 0.3882353, 1)
+polygon = PackedVector2Array(-250, -170, 250, -170, 250, 170, -250, 170)
 
-[node name="RugBorder" type="Line2D" parent="World"]
+[node name="RugBorder" type="Line2D" parent="World" unique_id=2092085819]
 points = PackedVector2Array(-250, -170, 250, -170, 250, 170, -250, 170, -250, -170)
 width = 6.0
 default_color = Color(0.39607844, 0.3372549, 0.5019608, 1)
 
-[node name="WallTop" type="Polygon2D" parent="World"]
+[node name="WallTop" type="Polygon2D" parent="World" unique_id=331409607]
+color = Color(0.11764706, 0.13725491, 0.1882353, 1)
 polygon = PackedVector2Array(-640, -380, 640, -380, 640, -340, -640, -340)
-color = Color(0.11764706, 0.13725491, 0.1882353, 1)
 
-[node name="WallBottom" type="Polygon2D" parent="World"]
+[node name="WallBottom" type="Polygon2D" parent="World" unique_id=834786126]
+color = Color(0.11764706, 0.13725491, 0.1882353, 1)
 polygon = PackedVector2Array(-640, 340, 640, 340, 640, 380, -640, 380)
-color = Color(0.11764706, 0.13725491, 0.1882353, 1)
 
-[node name="WallLeft" type="Polygon2D" parent="World"]
+[node name="WallLeft" type="Polygon2D" parent="World" unique_id=1157014459]
+color = Color(0.11764706, 0.13725491, 0.1882353, 1)
 polygon = PackedVector2Array(-640, -380, -600, -340, -600, 340, -640, 380)
-color = Color(0.11764706, 0.13725491, 0.1882353, 1)
 
-[node name="WallRight" type="Polygon2D" parent="World"]
+[node name="WallRight" type="Polygon2D" parent="World" unique_id=1764569223]
+color = Color(0.11764706, 0.13725491, 0.1882353, 1)
 polygon = PackedVector2Array(600, -340, 640, -380, 640, 380, 600, 340)
-color = Color(0.11764706, 0.13725491, 0.1882353, 1)
 
-[node name="Stage" type="Polygon2D" parent="World"]
-polygon = PackedVector2Array(-230, -330, 230, -330, 230, -270, -230, -270)
+[node name="Stage" type="Polygon2D" parent="World" unique_id=165871409]
 color = Color(0.3882353, 0.30588236, 0.49803922, 1)
+polygon = PackedVector2Array(-230, -330, 230, -330, 230, -270, -230, -270)
 
-[node name="StageTop" type="Polygon2D" parent="World"]
-polygon = PackedVector2Array(-230, -330, 230, -330, 230, -315, -230, -315)
+[node name="StageTop" type="Polygon2D" parent="World" unique_id=320019073]
 color = Color(0.5019608, 0.41568628, 0.61960787, 1)
+polygon = PackedVector2Array(-230, -330, 230, -330, 230, -315, -230, -315)
 
-[node name="Furniture" type="Node2D" parent="World"]
+[node name="Furniture" type="Node2D" parent="World" unique_id=1153361768]
 
-[node name="Table" type="Polygon2D" parent="World/Furniture"]
+[node name="Table" type="Polygon2D" parent="World/Furniture" unique_id=1363888418]
 position = Vector2(0, 10)
-polygon = PackedVector2Array(-110, -55, 110, -55, 110, 55, -110, 55)
 color = Color(0.42352942, 0.29411766, 0.19607843, 1)
+polygon = PackedVector2Array(-110, -55, 110, -55, 110, 55, -110, 55)
 
-[node name="TableTop" type="Polygon2D" parent="World/Furniture"]
+[node name="TableTop" type="Polygon2D" parent="World/Furniture" unique_id=2007695552]
 position = Vector2(0, 10)
-polygon = PackedVector2Array(-98, -43, 98, -43, 98, 43, -98, 43)
 color = Color(0.5568628, 0.39607844, 0.27058825, 1)
+polygon = PackedVector2Array(-98, -43, 98, -43, 98, 43, -98, 43)
 
-[node name="ChairTop" type="Polygon2D" parent="World/Furniture"]
+[node name="ChairTop" type="Polygon2D" parent="World/Furniture" unique_id=1048541057]
 position = Vector2(0, -95)
-polygon = PackedVector2Array(-35, -22, 35, -22, 35, 22, -35, 22)
 color = Color(0.3764706, 0.25882354, 0.1764706, 1)
+polygon = PackedVector2Array(-35, -22, 35, -22, 35, 22, -35, 22)
 
-[node name="ChairBottom" type="Polygon2D" parent="World/Furniture"]
+[node name="ChairBottom" type="Polygon2D" parent="World/Furniture" unique_id=1384683872]
 position = Vector2(0, 115)
+color = Color(0.3764706, 0.25882354, 0.1764706, 1)
 polygon = PackedVector2Array(-35, -22, 35, -22, 35, 22, -35, 22)
-color = Color(0.3764706, 0.25882354, 0.1764706, 1)
 
-[node name="ChairLeft" type="Polygon2D" parent="World/Furniture"]
+[node name="ChairLeft" type="Polygon2D" parent="World/Furniture" unique_id=1626341799]
 position = Vector2(-155, 10)
-polygon = PackedVector2Array(-22, -35, 22, -35, 22, 35, -22, 35)
 color = Color(0.3764706, 0.25882354, 0.1764706, 1)
+polygon = PackedVector2Array(-22, -35, 22, -35, 22, 35, -22, 35)
 
-[node name="ChairRight" type="Polygon2D" parent="World/Furniture"]
+[node name="ChairRight" type="Polygon2D" parent="World/Furniture" unique_id=254346019]
 position = Vector2(155, 10)
-polygon = PackedVector2Array(-22, -35, 22, -35, 22, 35, -22, 35)
 color = Color(0.3764706, 0.25882354, 0.1764706, 1)
+polygon = PackedVector2Array(-22, -35, 22, -35, 22, 35, -22, 35)
 
-[node name="PlantPot1" type="Polygon2D" parent="World/Furniture"]
+[node name="PlantPot1" type="Polygon2D" parent="World/Furniture" unique_id=1556129449]
 position = Vector2(-520, -240)
-polygon = PackedVector2Array(-22, 0, 22, 0, 16, 30, -16, 30)
 color = Color(0.5411765, 0.3529412, 0.23529412, 1)
+polygon = PackedVector2Array(-22, 0, 22, 0, 16, 30, -16, 30)
 
-[node name="PlantLeaves1" type="Polygon2D" parent="World/Furniture"]
+[node name="PlantLeaves1" type="Polygon2D" parent="World/Furniture" unique_id=1971283745]
 position = Vector2(-520, -250)
-polygon = PackedVector2Array(0, -60, 26, -26, 40, 4, 12, -6, 0, 12, -12, -6, -40, 4, -26, -26)
 color = Color(0.18431373, 0.43137255, 0.30980393, 1)
+polygon = PackedVector2Array(0, -60, 26, -26, 40, 4, 12, -6, 0, 12, -12, -6, -40, 4, -26, -26)
 
-[node name="PlantPot2" type="Polygon2D" parent="World/Furniture"]
+[node name="PlantPot2" type="Polygon2D" parent="World/Furniture" unique_id=172771800]
 position = Vector2(520, -240)
-polygon = PackedVector2Array(-22, 0, 22, 0, 16, 30, -16, 30)
 color = Color(0.5411765, 0.3529412, 0.23529412, 1)
+polygon = PackedVector2Array(-22, 0, 22, 0, 16, 30, -16, 30)
 
-[node name="PlantLeaves2" type="Polygon2D" parent="World/Furniture"]
+[node name="PlantLeaves2" type="Polygon2D" parent="World/Furniture" unique_id=463631216]
 position = Vector2(520, -250)
-polygon = PackedVector2Array(0, -60, 26, -26, 40, 4, 12, -6, 0, 12, -12, -6, -40, 4, -26, -26)
 color = Color(0.18431373, 0.43137255, 0.30980393, 1)
+polygon = PackedVector2Array(0, -60, 26, -26, 40, 4, 12, -6, 0, 12, -12, -6, -40, 4, -26, -26)
 
-[node name="PlantPot3" type="Polygon2D" parent="World/Furniture"]
+[node name="PlantPot3" type="Polygon2D" parent="World/Furniture" unique_id=2130018590]
 position = Vector2(-520, 240)
-polygon = PackedVector2Array(-22, 0, 22, 0, 16, 30, -16, 30)
 color = Color(0.5411765, 0.3529412, 0.23529412, 1)
+polygon = PackedVector2Array(-22, 0, 22, 0, 16, 30, -16, 30)
 
-[node name="PlantLeaves3" type="Polygon2D" parent="World/Furniture"]
+[node name="PlantLeaves3" type="Polygon2D" parent="World/Furniture" unique_id=485774218]
 position = Vector2(-520, 230)
-polygon = PackedVector2Array(0, -60, 26, -26, 40, 4, 12, -6, 0, 12, -12, -6, -40, 4, -26, -26)
 color = Color(0.18431373, 0.43137255, 0.30980393, 1)
+polygon = PackedVector2Array(0, -60, 26, -26, 40, 4, 12, -6, 0, 12, -12, -6, -40, 4, -26, -26)
 
-[node name="PlantPot4" type="Polygon2D" parent="World/Furniture"]
+[node name="PlantPot4" type="Polygon2D" parent="World/Furniture" unique_id=1549243329]
 position = Vector2(520, 240)
-polygon = PackedVector2Array(-22, 0, 22, 0, 16, 30, -16, 30)
 color = Color(0.5411765, 0.3529412, 0.23529412, 1)
+polygon = PackedVector2Array(-22, 0, 22, 0, 16, 30, -16, 30)
 
-[node name="PlantLeaves4" type="Polygon2D" parent="World/Furniture"]
+[node name="PlantLeaves4" type="Polygon2D" parent="World/Furniture" unique_id=631352452]
 position = Vector2(520, 230)
-polygon = PackedVector2Array(0, -60, 26, -26, 40, 4, 12, -6, 0, 12, -12, -6, -40, 4, -26, -26)
 color = Color(0.18431373, 0.43137255, 0.30980393, 1)
+polygon = PackedVector2Array(0, -60, 26, -26, 40, 4, 12, -6, 0, 12, -12, -6, -40, 4, -26, -26)
 
-[node name="Sofa" type="Polygon2D" parent="World/Furniture"]
+[node name="Sofa" type="Polygon2D" parent="World/Furniture" unique_id=2077248081]
 position = Vector2(0, 270)
-polygon = PackedVector2Array(-150, -30, 150, -30, 150, 30, -150, 30)
 color = Color(0.28627452, 0.3764706, 0.49803922, 1)
+polygon = PackedVector2Array(-150, -30, 150, -30, 150, 30, -150, 30)
 
-[node name="SofaBack" type="Polygon2D" parent="World/Furniture"]
+[node name="SofaBack" type="Polygon2D" parent="World/Furniture" unique_id=1498707528]
 position = Vector2(0, 290)
-polygon = PackedVector2Array(-150, -12, 150, -12, 150, 18, -150, 18)
 color = Color(0.34901962, 0.45490196, 0.5882353, 1)
+polygon = PackedVector2Array(-150, -12, 150, -12, 150, 18, -150, 18)
 
-[node name="Jogos" type="Node2D" parent="World"]
+[node name="Jogos" type="Node2D" parent="World" unique_id=2010267249]
 
-[node name="SpawnPoint" type="Marker2D" parent="World"]
+[node name="SpawnPoint" type="Marker2D" parent="World" unique_id=1681637633]
 position = Vector2(0, 190)
 
-[node name="Players" type="Node2D" parent="World"]
+[node name="Players" type="Node2D" parent="World" unique_id=854676598]
 y_sort_enabled = true
 
-[node name="HostCamera" type="Camera2D" parent="."]
+[node name="HostCamera" type="Camera2D" parent="." unique_id=123575554]
 position = Vector2(0, 10)
-enabled = true
 zoom = Vector2(0.82, 0.82)
 
-[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1298602803]
 _spawnable_scenes = PackedStringArray("uid://2xapy6q32s6t")
 spawn_path = NodePath("../World/Players")
 
-[node name="RetryTimer" type="Timer" parent="."]
+[node name="RetryTimer" type="Timer" parent="." unique_id=45267371]
 wait_time = 2.0
 one_shot = true
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1893514827]
 
-[node name="Hud" type="Control" parent="CanvasLayer"]
+[node name="Hud" type="Control" parent="CanvasLayer" unique_id=1872976706]
 unique_name_in_owner = true
 visible = false
 layout_mode = 3
@@ -301,7 +283,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("3_theme")
 
-[node name="Info" type="VBoxContainer" parent="CanvasLayer/Hud"]
+[node name="Info" type="VBoxContainer" parent="CanvasLayer/Hud" unique_id=2037634459]
 layout_mode = 1
 offset_left = 26.0
 offset_top = 20.0
@@ -309,7 +291,7 @@ offset_right = 640.0
 offset_bottom = 118.0
 theme_override_constants/separation = 2
 
-[node name="RoomLabel" type="Label" parent="CanvasLayer/Hud/Info"]
+[node name="RoomLabel" type="Label" parent="CanvasLayer/Hud/Info" unique_id=43067976]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -318,7 +300,7 @@ theme_override_constants/outline_size = 7
 theme_override_font_sizes/font_size = 24
 text = "Lobby"
 
-[node name="StatusLabel" type="Label" parent="CanvasLayer/Hud/Info"]
+[node name="StatusLabel" type="Label" parent="CanvasLayer/Hud/Info" unique_id=1851957189]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6784314, 0.85882354, 0.7411765, 1)
@@ -328,7 +310,7 @@ theme_override_font_sizes/font_size = 14
 text = "Aguardando conexão..."
 autowrap_mode = 2
 
-[node name="TopRight" type="HBoxContainer" parent="CanvasLayer/Hud"]
+[node name="TopRight" type="HBoxContainer" parent="CanvasLayer/Hud" unique_id=202920570]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -341,7 +323,7 @@ grow_horizontal = 0
 theme_override_constants/separation = 8
 alignment = 2
 
-[node name="PlayersLabel" type="Label" parent="CanvasLayer/Hud/TopRight"]
+[node name="PlayersLabel" type="Label" parent="CanvasLayer/Hud/TopRight" unique_id=1411203265]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.84705883, 0.8666667, 0.9137255, 1)
@@ -351,22 +333,22 @@ theme_override_font_sizes/font_size = 14
 text = "0 online"
 vertical_alignment = 1
 
-[node name="PainelButton" type="Button" parent="CanvasLayer/Hud/TopRight"]
+[node name="PainelButton" type="Button" parent="CanvasLayer/Hud/TopRight" unique_id=1681848689]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(96, 0)
 layout_mode = 2
-text = "PAINEL"
 tooltip_text = "Voltar ao painel do professor"
+text = "PAINEL"
 
-[node name="LeaveButton" type="Button" parent="CanvasLayer/Hud/TopRight"]
+[node name="LeaveButton" type="Button" parent="CanvasLayer/Hud/TopRight" unique_id=2103306214]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(74, 0)
 layout_mode = 2
-text = "SAIR"
 tooltip_text = "Sair do lobby"
+text = "SAIR"
 
-[node name="HintLabel" type="Label" parent="CanvasLayer/Hud"]
+[node name="HintLabel" type="Label" parent="CanvasLayer/Hud" unique_id=733936414]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 12
@@ -386,7 +368,7 @@ theme_override_font_sizes/font_size = 14
 text = "WASD para andar  •  Tab: alunos online"
 horizontal_alignment = 1
 
-[node name="InteractPrompt" type="PanelContainer" parent="CanvasLayer/Hud"]
+[node name="InteractPrompt" type="PanelContainer" parent="CanvasLayer/Hud" unique_id=1436656902]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -403,7 +385,7 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
-[node name="InteractLabel" type="Label" parent="CanvasLayer/Hud/InteractPrompt"]
+[node name="InteractLabel" type="Label" parent="CanvasLayer/Hud/InteractPrompt" unique_id=84980115]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.8862745, 0.5019608, 1)
@@ -412,7 +394,7 @@ text = "Pressione E para entrar"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Dashboard" type="Control" parent="CanvasLayer"]
+[node name="Dashboard" type="Control" parent="CanvasLayer" unique_id=197245960]
 unique_name_in_owner = true
 visible = false
 layout_mode = 3
@@ -423,7 +405,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("3_theme")
 
-[node name="Panel" type="PanelContainer" parent="CanvasLayer/Dashboard"]
+[node name="Panel" type="PanelContainer" parent="CanvasLayer/Dashboard" unique_id=1839518743]
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
@@ -433,17 +415,17 @@ offset_right = 540.0
 offset_bottom = -24.0
 grow_vertical = 2
 
-[node name="VBox" type="VBoxContainer" parent="CanvasLayer/Dashboard/Panel"]
+[node name="VBox" type="VBoxContainer" parent="CanvasLayer/Dashboard/Panel" unique_id=940531439]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Eyebrow" type="Label" parent="CanvasLayer/Dashboard/Panel/VBox"]
+[node name="Eyebrow" type="Label" parent="CanvasLayer/Dashboard/Panel/VBox" unique_id=1974859404]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.56078434, 0.6117647, 0.7176471, 1)
 theme_override_font_sizes/font_size = 14
 text = "PAINEL DO PROFESSOR"
 
-[node name="DashboardRoom" type="Label" parent="CanvasLayer/Dashboard/Panel/VBox"]
+[node name="DashboardRoom" type="Label" parent="CanvasLayer/Dashboard/Panel/VBox" unique_id=1625030787]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.8862745, 0.5019608, 1)
@@ -451,7 +433,7 @@ theme_override_font_sizes/font_size = 28
 text = "Sala"
 autowrap_mode = 2
 
-[node name="DashboardStatus" type="Label" parent="CanvasLayer/Dashboard/Panel/VBox"]
+[node name="DashboardStatus" type="Label" parent="CanvasLayer/Dashboard/Panel/VBox" unique_id=1052768869]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6784314, 0.85882354, 0.7411765, 1)
@@ -459,30 +441,30 @@ theme_override_font_sizes/font_size = 15
 text = "Sessão aberta • porta 7777"
 autowrap_mode = 2
 
-[node name="Separator" type="HSeparator" parent="CanvasLayer/Dashboard/Panel/VBox"]
+[node name="Separator" type="HSeparator" parent="CanvasLayer/Dashboard/Panel/VBox" unique_id=1230495459]
 layout_mode = 2
 
-[node name="Scroll" type="ScrollContainer" parent="CanvasLayer/Dashboard/Panel/VBox"]
+[node name="Scroll" type="ScrollContainer" parent="CanvasLayer/Dashboard/Panel/VBox" unique_id=593495524]
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
-[node name="Conteudo" type="VBoxContainer" parent="CanvasLayer/Dashboard/Panel/VBox/Scroll"]
+[node name="Conteudo" type="VBoxContainer" parent="CanvasLayer/Dashboard/Panel/VBox/Scroll" unique_id=815884660]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="PlayersHeader" type="HBoxContainer" parent="CanvasLayer/Dashboard/Panel/VBox/Scroll/Conteudo"]
+[node name="PlayersHeader" type="HBoxContainer" parent="CanvasLayer/Dashboard/Panel/VBox/Scroll/Conteudo" unique_id=1507362652]
 layout_mode = 2
 
-[node name="PlayersTitle" type="Label" parent="CanvasLayer/Dashboard/Panel/VBox/Scroll/Conteudo/PlayersHeader"]
+[node name="PlayersTitle" type="Label" parent="CanvasLayer/Dashboard/Panel/VBox/Scroll/Conteudo/PlayersHeader" unique_id=1968195947]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.56078434, 0.6117647, 0.7176471, 1)
 theme_override_font_sizes/font_size = 14
 text = "ALUNOS CONECTADOS"
 
-[node name="DashboardCount" type="Label" parent="CanvasLayer/Dashboard/Panel/VBox/Scroll/Conteudo/PlayersHeader"]
+[node name="DashboardCount" type="Label" parent="CanvasLayer/Dashboard/Panel/VBox/Scroll/Conteudo/PlayersHeader" unique_id=1832045395]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.7411765, 0.7882353, 0.8862745, 1)
@@ -490,13 +472,13 @@ theme_override_font_sizes/font_size = 14
 text = "0"
 horizontal_alignment = 2
 
-[node name="DashboardPlayers" type="VBoxContainer" parent="CanvasLayer/Dashboard/Panel/VBox/Scroll/Conteudo"]
+[node name="DashboardPlayers" type="VBoxContainer" parent="CanvasLayer/Dashboard/Panel/VBox/Scroll/Conteudo" unique_id=675219219]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="DashboardEmpty" type="Label" parent="CanvasLayer/Dashboard/Panel/VBox/Scroll/Conteudo"]
+[node name="DashboardEmpty" type="Label" parent="CanvasLayer/Dashboard/Panel/VBox/Scroll/Conteudo" unique_id=1878029681]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.56078434, 0.6117647, 0.7176471, 1)
@@ -505,22 +487,22 @@ text = "Nenhum aluno conectado ainda."
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="Separator2" type="HSeparator" parent="CanvasLayer/Dashboard/Panel/VBox/Scroll/Conteudo"]
+[node name="Separator2" type="HSeparator" parent="CanvasLayer/Dashboard/Panel/VBox/Scroll/Conteudo" unique_id=1917333805]
 layout_mode = 2
 
-[node name="JogosTitle" type="Label" parent="CanvasLayer/Dashboard/Panel/VBox/Scroll/Conteudo"]
+[node name="JogosTitle" type="Label" parent="CanvasLayer/Dashboard/Panel/VBox/Scroll/Conteudo" unique_id=1397309979]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.70980394, 0.7607843, 0.8666667, 1)
 theme_override_font_sizes/font_size = 14
 text = "PORTAS DE JOGO ABERTAS"
 
-[node name="DashboardJogos" type="VBoxContainer" parent="CanvasLayer/Dashboard/Panel/VBox/Scroll/Conteudo"]
+[node name="DashboardJogos" type="VBoxContainer" parent="CanvasLayer/Dashboard/Panel/VBox/Scroll/Conteudo" unique_id=87320488]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 6
 
-[node name="DashboardJogosEmpty" type="Label" parent="CanvasLayer/Dashboard/Panel/VBox/Scroll/Conteudo"]
+[node name="DashboardJogosEmpty" type="Label" parent="CanvasLayer/Dashboard/Panel/VBox/Scroll/Conteudo" unique_id=670763629]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.56078434, 0.6117647, 0.7176471, 1)
@@ -528,19 +510,19 @@ theme_override_font_sizes/font_size = 15
 text = "Nenhuma porta aberta."
 autowrap_mode = 2
 
-[node name="CatalogoTitle" type="Label" parent="CanvasLayer/Dashboard/Panel/VBox/Scroll/Conteudo"]
+[node name="CatalogoTitle" type="Label" parent="CanvasLayer/Dashboard/Panel/VBox/Scroll/Conteudo" unique_id=523703911]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.70980394, 0.7607843, 0.8666667, 1)
 theme_override_font_sizes/font_size = 14
 text = "JOGOS DISPONÍVEIS NO HUB"
 
-[node name="DashboardCatalogo" type="VBoxContainer" parent="CanvasLayer/Dashboard/Panel/VBox/Scroll/Conteudo"]
+[node name="DashboardCatalogo" type="VBoxContainer" parent="CanvasLayer/Dashboard/Panel/VBox/Scroll/Conteudo" unique_id=2080875901]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 6
 
-[node name="DashboardResumo" type="Label" parent="CanvasLayer/Dashboard/Panel/VBox/Scroll/Conteudo"]
+[node name="DashboardResumo" type="Label" parent="CanvasLayer/Dashboard/Panel/VBox/Scroll/Conteudo" unique_id=1209582559]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6784314, 0.85882354, 0.7411765, 1)
@@ -548,114 +530,36 @@ theme_override_font_sizes/font_size = 13
 text = "0 portas • 0 jogadores em partidas"
 autowrap_mode = 2
 
-[node name="Buttons" type="HBoxContainer" parent="CanvasLayer/Dashboard/Panel/VBox"]
+[node name="Buttons" type="HBoxContainer" parent="CanvasLayer/Dashboard/Panel/VBox" unique_id=528232365]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="IniciarJogoButton" type="Button" parent="CanvasLayer/Dashboard/Panel/VBox/Buttons"]
+[node name="IniciarJogoButton" type="Button" parent="CanvasLayer/Dashboard/Panel/VBox/Buttons" unique_id=80523845]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.078431375, 0.08627451, 0.10980392, 1)
 theme_override_font_sizes/font_size = 20
-theme_override_styles/hover = SubResource("StyleBoxFlat_iniciar_hover")
 theme_override_styles/normal = SubResource("StyleBoxFlat_iniciar")
+theme_override_styles/hover = SubResource("StyleBoxFlat_iniciar_hover")
 text = "INICIAR JOGO"
 
-[node name="EndSessionButton" type="Button" parent="CanvasLayer/Dashboard/Panel/VBox/Buttons"]
+[node name="EndSessionButton" type="Button" parent="CanvasLayer/Dashboard/Panel/VBox/Buttons" unique_id=1930489186]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(1, 0.73333335, 0.73333335, 1)
-theme_override_styles/hover = SubResource("StyleBoxFlat_danger_hover")
 theme_override_styles/normal = SubResource("StyleBoxFlat_danger")
+theme_override_styles/hover = SubResource("StyleBoxFlat_danger_hover")
 text = "ENCERRAR CONEXÃO"
 
-[node name="DashboardLeaveButton" type="Button" parent="CanvasLayer/Dashboard/Panel/VBox/Buttons"]
+[node name="DashboardLeaveButton" type="Button" parent="CanvasLayer/Dashboard/Panel/VBox/Buttons" unique_id=1276133649]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 text = "SAIR"
 
-[node name="OnlineLayer" type="CanvasLayer" parent="."]
-layer = 50
-
-[node name="OnlineOverlay" type="Control" parent="OnlineLayer"]
-unique_name_in_owner = true
-visible = false
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 0
-theme = ExtResource("3_theme")
-
-[node name="Dim" type="ColorRect" parent="OnlineLayer/OnlineOverlay"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 0
-color = Color(0.023529412, 0.03137255, 0.047058824, 0.68)
-
-[node name="Center" type="CenterContainer" parent="OnlineLayer/OnlineOverlay"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 1
-
-[node name="Panel" type="PanelContainer" parent="OnlineLayer/OnlineOverlay/Center"]
-custom_minimum_size = Vector2(680, 0)
-layout_mode = 2
-mouse_filter = 0
-theme_override_styles/panel = SubResource("StyleBoxFlat_overlay")
-
-[node name="VBox" type="VBoxContainer" parent="OnlineLayer/OnlineOverlay/Center/Panel"]
-layout_mode = 2
-theme_override_constants/separation = 10
-
-[node name="Header" type="HBoxContainer" parent="OnlineLayer/OnlineOverlay/Center/Panel/VBox"]
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="OnlineTitle" type="Label" parent="OnlineLayer/OnlineOverlay/Center/Panel/VBox/Header"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_colors/font_color = Color(1, 0.8862745, 0.5019608, 1)
-theme_override_font_sizes/font_size = 22
-text = "JOGOS E ALUNOS"
-
-[node name="OnlineHint" type="Label" parent="OnlineLayer/OnlineOverlay/Center/Panel/VBox/Header"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.56078434, 0.6117647, 0.7176471, 1)
-theme_override_font_sizes/font_size = 13
-text = "Solte Tab para fechar"
-vertical_alignment = 1
-
-[node name="Separator" type="HSeparator" parent="OnlineLayer/OnlineOverlay/Center/Panel/VBox"]
-layout_mode = 2
-
-[node name="Scroll" type="ScrollContainer" parent="OnlineLayer/OnlineOverlay/Center/Panel/VBox"]
-custom_minimum_size = Vector2(0, 420)
-layout_mode = 2
-size_flags_vertical = 3
-horizontal_scroll_mode = 0
-
-[node name="OnlineList" type="VBoxContainer" parent="OnlineLayer/OnlineOverlay/Center/Panel/VBox/Scroll"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 6
-
-[node name="StartOverlay" type="Control" parent="CanvasLayer"]
+[node name="StartOverlay" type="Control" parent="CanvasLayer" unique_id=209120500]
 unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 15
@@ -665,7 +569,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("3_theme")
 
-[node name="Dim" type="ColorRect" parent="CanvasLayer/StartOverlay"]
+[node name="Dim" type="ColorRect" parent="CanvasLayer/StartOverlay" unique_id=613484140]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -674,7 +578,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.023529412, 0.03137255, 0.047058824, 0.72)
 
-[node name="Center" type="CenterContainer" parent="CanvasLayer/StartOverlay"]
+[node name="Center" type="CenterContainer" parent="CanvasLayer/StartOverlay" unique_id=477911382]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -682,71 +586,145 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Panel" type="PanelContainer" parent="CanvasLayer/StartOverlay/Center"]
+[node name="Panel" type="PanelContainer" parent="CanvasLayer/StartOverlay/Center" unique_id=1295064049]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_overlay")
 
-[node name="VBox" type="VBoxContainer" parent="CanvasLayer/StartOverlay/Center/Panel"]
+[node name="VBox" type="VBoxContainer" parent="CanvasLayer/StartOverlay/Center/Panel" unique_id=1289460904]
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="Title" type="Label" parent="CanvasLayer/StartOverlay/Center/Panel/VBox"]
+[node name="Title" type="Label" parent="CanvasLayer/StartOverlay/Center/Panel/VBox" unique_id=241643762]
 layout_mode = 2
 text = "HACKOON GAME HUB"
 label_settings = SubResource("LabelSettings_title")
 horizontal_alignment = 1
 
-[node name="Subtitle" type="Label" parent="CanvasLayer/StartOverlay/Center/Panel/VBox"]
+[node name="Subtitle" type="Label" parent="CanvasLayer/StartOverlay/Center/Panel/VBox" unique_id=167667624]
 layout_mode = 2
 text = "Crie sua sala ou entre na sessão do professor."
 label_settings = SubResource("LabelSettings_subtitle")
 horizontal_alignment = 1
 
-[node name="IpLabel" type="Label" parent="CanvasLayer/StartOverlay/Center/Panel/VBox"]
+[node name="IpLabel" type="Label" parent="CanvasLayer/StartOverlay/Center/Panel/VBox" unique_id=2034680703]
 layout_mode = 2
 text = "IP do servidor:"
 
-[node name="IpEdit" type="LineEdit" parent="CanvasLayer/StartOverlay/Center/Panel/VBox"]
+[node name="IpEdit" type="LineEdit" parent="CanvasLayer/StartOverlay/Center/Panel/VBox" unique_id=809486050]
 unique_name_in_owner = true
 layout_mode = 2
-placeholder_text = "Ex: 192.168.0.10"
 text = "127.0.0.1"
+placeholder_text = "Ex: 192.168.0.10"
 alignment = 1
 
-[node name="Buttons" type="HBoxContainer" parent="CanvasLayer/StartOverlay/Center/Panel/VBox"]
+[node name="Buttons" type="HBoxContainer" parent="CanvasLayer/StartOverlay/Center/Panel/VBox" unique_id=98871146]
 layout_mode = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="SoloButton" type="Button" parent="CanvasLayer/StartOverlay/Center/Panel/VBox/Buttons"]
+[node name="SoloButton" type="Button" parent="CanvasLayer/StartOverlay/Center/Panel/VBox/Buttons" unique_id=1663142533]
 unique_name_in_owner = true
 layout_mode = 2
 text = "JOGAR SOZINHO"
 
-[node name="HostButton" type="Button" parent="CanvasLayer/StartOverlay/Center/Panel/VBox/Buttons"]
+[node name="HostButton" type="Button" parent="CanvasLayer/StartOverlay/Center/Panel/VBox/Buttons" unique_id=1290691496]
 unique_name_in_owner = true
 layout_mode = 2
 text = "HOSPEDAR SALA"
 
-[node name="JoinButton" type="Button" parent="CanvasLayer/StartOverlay/Center/Panel/VBox/Buttons"]
+[node name="JoinButton" type="Button" parent="CanvasLayer/StartOverlay/Center/Panel/VBox/Buttons" unique_id=827109377]
 unique_name_in_owner = true
 layout_mode = 2
 text = "ENTRAR EM SALA"
 
-[node name="MessageLabel" type="Label" parent="CanvasLayer/StartOverlay/Center/Panel/VBox"]
+[node name="MessageLabel" type="Label" parent="CanvasLayer/StartOverlay/Center/Panel/VBox" unique_id=111204242]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Escolha como entrar no lobby."
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="BackButton" type="Button" parent="CanvasLayer/StartOverlay/Center/Panel/VBox"]
+[node name="BackButton" type="Button" parent="CanvasLayer/StartOverlay/Center/Panel/VBox" unique_id=1567583435]
 unique_name_in_owner = true
 layout_mode = 2
 text = "VOLTAR AO MENU"
 
-[node name="GameLayer" type="CanvasLayer" parent="."]
+[node name="OnlineLayer" type="CanvasLayer" parent="." unique_id=1226123767]
+layer = 50
+
+[node name="OnlineOverlay" type="Control" parent="OnlineLayer" unique_id=113535348]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_theme")
+
+[node name="Dim" type="ColorRect" parent="OnlineLayer/OnlineOverlay" unique_id=943829001]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.023529412, 0.03137255, 0.047058824, 0.68)
+
+[node name="Center" type="CenterContainer" parent="OnlineLayer/OnlineOverlay" unique_id=1145315510]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="OnlineLayer/OnlineOverlay/Center" unique_id=496285701]
+custom_minimum_size = Vector2(680, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_overlay")
+
+[node name="VBox" type="VBoxContainer" parent="OnlineLayer/OnlineOverlay/Center/Panel" unique_id=1447915861]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="OnlineLayer/OnlineOverlay/Center/Panel/VBox" unique_id=2023935493]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="OnlineTitle" type="Label" parent="OnlineLayer/OnlineOverlay/Center/Panel/VBox/Header" unique_id=1514666197]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.8862745, 0.5019608, 1)
+theme_override_font_sizes/font_size = 22
+text = "JOGOS E ALUNOS"
+
+[node name="OnlineHint" type="Label" parent="OnlineLayer/OnlineOverlay/Center/Panel/VBox/Header" unique_id=679349749]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56078434, 0.6117647, 0.7176471, 1)
+theme_override_font_sizes/font_size = 13
+text = "Solte Tab para fechar"
+vertical_alignment = 1
+
+[node name="Separator" type="HSeparator" parent="OnlineLayer/OnlineOverlay/Center/Panel/VBox" unique_id=313724976]
+layout_mode = 2
+
+[node name="Scroll" type="ScrollContainer" parent="OnlineLayer/OnlineOverlay/Center/Panel/VBox" unique_id=948456090]
+custom_minimum_size = Vector2(0, 420)
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="OnlineList" type="VBoxContainer" parent="OnlineLayer/OnlineOverlay/Center/Panel/VBox/Scroll" unique_id=982977084]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="GameLayer" type="CanvasLayer" parent="." unique_id=1512205022]
 layer = 100
 
-[node name="GameOverlay" parent="GameLayer" instance=ExtResource("4_overlay")]
+[node name="GameOverlay" parent="GameLayer" unique_id=1365108159 instance=ExtResource("4_overlay")]
 unique_name_in_owner = true
